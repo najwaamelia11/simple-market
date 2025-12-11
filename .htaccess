@@ -1,0 +1,25 @@
+# Basic Security
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "\.(env|log|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "DENY"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Prevent access to hidden files
+<Files .*>
+    Order Deny,Allow
+    Deny From All
+</Files>
+
+# Error pages
+ErrorDocument 403 /index.php
+ErrorDocument 404 /index.php
